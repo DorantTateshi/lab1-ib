@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post" id="registerForm">
+    <div>
+        <label>First Name</label>
+        <input name="firstName" type="text" required />
+    </div>
+    <div>
+        <label>Last Name</label>
+        <input name="lastName" type="text" required />
+    </div>
+    <div>
+        <label>Email</label>
+        <input name="email" type="email" required />
+    </div>
+    <div>
+        <label>Password</label>
+        <input name="password" id="password" type="password" required />
+    </div>
+    <div>
+        <label>Confirm Password</label>
+        <input name="confirmPassword" id="confirmPassword" type="password" required />
+        <span id="passwordMatchError" style="color:red; display:none;">Passwords do not match</span>
+    </div>
+    <button type="submit">Register</button>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div style="color:red;">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p>@error.ErrorMessage</p>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            var passwordField = $('#password');
+            var confirmPasswordField = $('#confirmPassword');
+            var errorMessage = $('#passwordMatchError');
+            var form = $('#registerForm');
+
+            function validatePasswords() {
+                var password = passwordField.val();
+                var confirmPassword = confirmPasswordField.val();
+                
+                if (confirmPassword.length > 0 && password !== confirmPassword) {
+                    errorMessage.show();
+                    return false;
+                } else {
+                    errorMessage.hide();
+                    return true;
+                }
+            }
+
+            confirmPasswordField.on('input', validatePasswords);
+            passwordField.on('input', validatePasswords);
+
+            form.on('submit', function(e) {
+                var password = passwordField.val();
+                var confirmPassword = confirmPasswordField.val();
+                
+                if (!password || !confirmPassword || password !== confirmPassword) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (password !== confirmPassword) {
+                        errorMessage.show();
+                    }
+                    return false;
+                }
+            });
+        });
+    </script>
+}
+
