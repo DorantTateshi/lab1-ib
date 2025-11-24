@@ -38,6 +38,9 @@ namespace LoginSystem.Migrations
                     b.Property<string>("FirstName")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("LastName")
                         .HasColumnType("TEXT");
 
@@ -64,7 +67,19 @@ namespace LoginSystem.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime?>("RegistrationCodeExpiry")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RegistrationVerificationCode")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("SecurityStamp")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TwoFactorCode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("TwoFactorCodeExpiry")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("TwoFactorEnabled")

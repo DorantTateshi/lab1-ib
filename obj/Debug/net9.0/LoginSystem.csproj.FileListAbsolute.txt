@@ -17,7 +17,6 @@
 /Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/scopedcss/Views/Shared/_Layout.cshtml.rz.scp.css
 /Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/scopedcss/bundle/LoginSystem.styles.css
 /Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/scopedcss/projectbundle/LoginSystem.bundle.scp.css
-/Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/compressed/u8cn7k5pwy-b9sayid5wm.gz
 /Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/compressed/i2wcpttvo6-61n19gt1b8.gz
 /Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/compressed/5qrzjbqnma-xtxxf3hu2r.gz
 /Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/compressed/eclw4mwvo1-bqjiyaj88i.gz
@@ -260,3 +259,5 @@
 /Users/dorant.t/Projects/LoginSystem/bin/Debug/net9.0/runtimes/win-arm64/native/e_sqlite3.dll
 /Users/dorant.t/Projects/LoginSystem/bin/Debug/net9.0/runtimes/win-x64/native/e_sqlite3.dll
 /Users/dorant.t/Projects/LoginSystem/bin/Debug/net9.0/runtimes/win-x86/native/e_sqlite3.dll
+/Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/LoginSystem.sourcelink.json
+/Users/dorant.t/Projects/LoginSystem/obj/Debug/net9.0/compressed/u8cn7k5pwy-mze8las9t0.gz

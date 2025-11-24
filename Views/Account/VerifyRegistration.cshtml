@@ -1,0 +1,160 @@
+@model LoginSystem.Models.ViewModels.VerifyCodeViewModel
+@{
+    ViewData["Title"] = "Registration Verification";
+}
+
+<div class="auth-container">
+    <div class="auth-card verification-card">
+        <div class="auth-header">
+            <div class="auth-icon verification-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
+                </svg>
+            </div>
+            <h2>Confirm your email address</h2>
+            <p class="auth-subtitle">We sent a verification code to:</p>
+            <p class="email-highlight">@Model.Email</p>
+        </div>
+
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/>
+                </svg>
+                @TempData["InfoMessage"]
+            </div>
+        }
+
+        <form asp-action="VerifyRegistration" method="post" id="verifyForm">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Email" />
+            <input type="hidden" asp-for="Purpose" />
+
+            <div class="form-group code-input-group">
+                <label asp-for="Code" class="form-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M3 5a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0zm5-3a3 3 0 0 0-3 3v6a3 3 0 1 0 6 0V5a3 3 0 0 0-3-3"/>
+                    </svg>
+                    Enter the 6-digit code
+                </label>
+                <div class="code-inputs">
+                    <input type="text" maxlength="1" class="code-digit" data-index="0" />
+                    <input type="text" maxlength="1" class="code-digit" data-index="1" />
+                    <input type="text" maxlength="1" class="code-digit" data-index="2" />
+                    <span class="code-separator">-</span>
+                    <input type="text" maxlength="1" class="code-digit" data-index="3" />
+                    <input type="text" maxlength="1" class="code-digit" data-index="4" />
+                    <input type="text" maxlength="1" class="code-digit" data-index="5" />
+                </div>
+                <input type="hidden" asp-for="Code" id="fullCode" />
+                <span asp-validation-for="Code" class="validation-error"></span>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <button type="submit" class="btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
+                    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/>
+                    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/>
+                </svg>
+                Confirm Registration
+            </button>
+        </form>
+
+        <div class="resend-section">
+            <p>Didn't receive the code?</p>
+            <form asp-action="ResendRegistrationCode" method="post" class="resend-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                        <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
+                    </svg>
+                    Resend Code
+                </button>
+            </form>
+        </div>
+
+        <div class="timer-info">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+                <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+            </svg>
+            <span>The code is valid for 10 minutes</span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            var codeInputs = $('.code-digit');
+            var fullCodeInput = $('#fullCode');
+
+            function updateFullCode() {
+                var code = '';
+                codeInputs.each(function() {
+                    code += $(this).val();
+                });
+                fullCodeInput.val(code);
+            }
+
+            codeInputs.on('input', function(e) {
+                var $this = $(this);
+                var val = $this.val().replace(/[^0-9]/g, '');
+                $this.val(val);
+
+                if (val.length === 1) {
+                    var index = parseInt($this.data('index'));
+                    if (index < 5) {
+                        codeInputs.eq(index + 1).focus();
+                    }
+                }
+                updateFullCode();
+            });
+
+            codeInputs.on('keydown', function(e) {
+                var $this = $(this);
+                var index = parseInt($this.data('index'));
+
+                if (e.key === 'Backspace' && $this.val() === '' && index > 0) {
+                    codeInputs.eq(index - 1).focus();
+                }
+
+                if (e.key === 'ArrowLeft' && index > 0) {
+                    codeInputs.eq(index - 1).focus();
+                }
+
+                if (e.key === 'ArrowRight' && index < 5) {
+                    codeInputs.eq(index + 1).focus();
+                }
+            });
+
+            codeInputs.on('paste', function(e) {
+                e.preventDefault();
+                var pastedData = (e.originalEvent.clipboardData || window.clipboardData).getData('text');
+                var digits = pastedData.replace(/[^0-9]/g, '').split('');
+                
+                codeInputs.each(function(i) {
+                    if (digits[i]) {
+                        $(this).val(digits[i]);
+                    }
+                });
+                
+                if (digits.length >= 6) {
+                    codeInputs.eq(5).focus();
+                } else {
+                    codeInputs.eq(Math.min(digits.length, 5)).focus();
+                }
+                
+                updateFullCode();
+            });
+
+            codeInputs.first().focus();
+        });
+    </script>
+}
+
