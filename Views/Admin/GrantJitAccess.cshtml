@@ -1,0 +1,74 @@
+@model GrantJitAccessViewModel
+@using LoginSystem.Models.ViewModels
+@{
+    ViewData["Title"] = "Grant JIT Access";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Grant JIT Access</h4>
+                </div>
+                <div class="card-body">
+                    <p>Granting temporary access to: <strong>@Model.UserEmail</strong> (@Model.UserName)</p>
+                    
+                    <form asp-action="GrantJitAccess" method="post">
+                        <input type="hidden" asp-for="UserId" />
+                        <input type="hidden" asp-for="UserEmail" />
+                        <input type="hidden" asp-for="UserName" />
+                        
+                        <div class="mb-3">
+                            <label asp-for="SelectedRole" class="form-label">Resource Role</label>
+                            <select asp-for="SelectedRole" class="form-select" required>
+                                <option value="">-- Select Role --</option>
+                                @{
+                                    var groupedRoles = Model.AvailableRoles.GroupBy(r => LoginSystem.Models.RoleDefinitions.GetCategory(r));
+                                }
+                                @foreach (var group in groupedRoles)
+                                {
+                                    <optgroup label="@group.Key">
+                                        @foreach (var role in group)
+                                        {
+                                            <option value="@role">@LoginSystem.Models.RoleDefinitions.GetDisplayName(role)</option>
+                                        }
+                                    </optgroup>
+                                }
+                            </select>
+                            <span asp-validation-for="SelectedRole" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="DurationMinutes" class="form-label">Duration</label>
+                            <select asp-for="DurationMinutes" class="form-select">
+                                <option value="15">15 minutes</option>
+                                <option value="30">30 minutes</option>
+                                <option value="60" selected>1 hour</option>
+                                <option value="120">2 hours</option>
+                                <option value="240">4 hours</option>
+                                <option value="480">8 hours</option>
+                            </select>
+                            <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Reason" class="form-label">Reason (Optional)</label>
+                            <textarea asp-for="Reason" class="form-control" rows="3" 
+                                      placeholder="Why is this access being granted?"></textarea>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Grant Access</button>
+                            <a href="@Url.Action("EditUserRoles", new { id = Model.UserId })" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

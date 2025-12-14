@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Report Settings";
+}
+
+<div class="container">
+    <h1 class="mb-4">⚙️ Report Settings</h1>
+    
+    <div class="alert alert-success">
+        <strong>Report.Admin Access Verified</strong>
+        <p class="mb-0">You have administrative access to report settings.</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Report Generation</h5>
+        </div>
+        <div class="card-body">
+            <p>Default Format: <strong>PDF</strong></p>
+            <p>Auto-Generate: <strong>Weekly</strong></p>
+            <p>Retention Period: <strong>90 days</strong></p>
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Reports</a>
+</div>

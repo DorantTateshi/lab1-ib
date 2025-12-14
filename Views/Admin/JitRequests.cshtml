@@ -1,0 +1,80 @@
+@model List<JitAccessRequest>
+@using LoginSystem.Models
+@{
+    ViewData["Title"] = "Pending JIT Requests";
+}
+
+<div class="container">
+    <h1 class="mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-clock-history me-2" viewBox="0 0 16 16">
+            <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/>
+            <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/>
+            <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/>
+        </svg>
+        Pending JIT Access Requests
+    </h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var request in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card border-warning">
+                        <div class="card-header bg-warning text-dark d-flex justify-content-between">
+                            <strong>@RoleDefinitions.GetDisplayName(request.RequestedRoleName)</strong>
+                            <span class="badge bg-dark">@request.RequestedDurationMinutes min</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-1"><strong>Requester:</strong> @request.Requester?.Email</p>
+                            <p class="mb-1"><strong>Requested:</strong> @request.RequestedAt.ToString("g")</p>
+                            <p class="mb-3"><strong>Justification:</strong><br/>@request.Justification</p>
+                            
+                            <div class="d-flex gap-2">
+                                <form asp-action="ApproveJitRequest" method="post" class="flex-grow-1">
+                                    <input type="hidden" name="requestId" value="@request.Id" />
+                                    <input type="hidden" name="notes" value="" />
+                                    <button type="submit" class="btn btn-success w-100">
+                                        ✓ Approve
+                                    </button>
+                                </form>
+                                <form asp-action="DenyJitRequest" method="post" class="flex-grow-1">
+                                    <input type="hidden" name="requestId" value="@request.Id" />
+                                    <input type="hidden" name="notes" value="" />
+                                    <button type="submit" class="btn btn-danger w-100">
+                                        ✗ Deny
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <h5>No pending requests</h5>
+            <p class="mb-0">There are no JIT access requests waiting for approval.</p>
+        </div>
+    }
+
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Dashboard</a>
+</div>

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using LoginSystem.Services;
+using LoginSystem.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -73,6 +74,12 @@ else
     builder.Services.AddScoped<IEmailService, EmailService>();
 }
 
+// JIT Access Service
+builder.Services.AddScoped<IJitAccessService, JitAccessService>();
+
+// Background service for cleaning up expired JIT assignments
+builder.Services.AddHostedService<JitCleanupService>();
+
 // Add services to the container
 builder.Services.AddControllersWithViews();
 
@@ -83,7 +90,151 @@ builder.Services.AddAntiforgery(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
+// ============================================
+// Authorization Policies Configuration
+// ============================================
+builder.Services.AddAuthorization(options =>
+{
+    // Organizational Role Policies (Hierarchical)
+    // SuperAdmin has access to everything
+    options.AddPolicy("RequireSuperAdmin", policy =>
+        policy.RequireRole(RoleDefinitions.Organizational.SuperAdmin));
+    
+    // Admin policy - SuperAdmin and Admin
+    options.AddPolicy("RequireAdmin", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Organizational.Admin));
+    
+    // Manager policy - SuperAdmin, Admin, and Manager
+    options.AddPolicy("RequireManager", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Organizational.Admin,
+            RoleDefinitions.Organizational.Manager));
+    
+    // Employee policy - All except basic User
+    options.AddPolicy("RequireEmployee", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Organizational.Admin,
+            RoleDefinitions.Organizational.Manager,
+            RoleDefinitions.Organizational.Employee));
+    
+    // ============================================
+    // Resource-Specific Policies (Least Privilege)
+    // ============================================
+    
+    // Document policies
+    options.AddPolicy("CanReadDocuments", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Documents.Reader,
+            RoleDefinitions.Documents.Writer,
+            RoleDefinitions.Documents.Admin));
+    
+    options.AddPolicy("CanWriteDocuments", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Documents.Writer,
+            RoleDefinitions.Documents.Admin));
+    
+    options.AddPolicy("CanAdminDocuments", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Documents.Admin));
+    
+    // Report policies
+    options.AddPolicy("CanViewReports", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Reports.Viewer,
+            RoleDefinitions.Reports.Creator,
+            RoleDefinitions.Reports.Admin));
+    
+    options.AddPolicy("CanCreateReports", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Reports.Creator,
+            RoleDefinitions.Reports.Admin));
+    
+    options.AddPolicy("CanAdminReports", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Reports.Admin));
+    
+    // Database policies
+    options.AddPolicy("CanReadDatabase", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Database.Reader,
+            RoleDefinitions.Database.Writer,
+            RoleDefinitions.Database.Admin));
+    
+    options.AddPolicy("CanWriteDatabase", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Database.Writer,
+            RoleDefinitions.Database.Admin));
+    
+    options.AddPolicy("CanAdminDatabase", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Database.Admin));
+    
+    // Settings policies
+    options.AddPolicy("CanViewSettings", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Organizational.Admin,
+            RoleDefinitions.Settings.Viewer,
+            RoleDefinitions.Settings.Editor));
+    
+    options.AddPolicy("CanEditSettings", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Settings.Editor));
+    
+    // Audit policies
+    options.AddPolicy("CanViewAudit", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Audit.Viewer,
+            RoleDefinitions.Audit.Admin));
+    
+    options.AddPolicy("CanAdminAudit", policy =>
+        policy.RequireRole(
+            RoleDefinitions.Organizational.SuperAdmin,
+            RoleDefinitions.Audit.Admin));
+});
+
 var app = builder.Build();
+
+// Seed roles and default admin on startup
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        // Ensure database is created and migrated
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        context.Database.Migrate();
+        
+        // Seed roles
+        await RoleSeeder.SeedRolesAsync(app.Services);
+        
+        // Seed default admin (only in development or if no users exist)
+        if (app.Environment.IsDevelopment())
+        {
+            await RoleSeeder.SeedDefaultAdminAsync(app.Services);
+        }
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred while seeding the database.");
+    }
+}
 
 // Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())

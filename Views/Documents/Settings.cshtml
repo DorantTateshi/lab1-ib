@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Document Settings";
+}
+
+<div class="container">
+    <h1 class="mb-4">⚙️ Document Settings</h1>
+    
+    <div class="alert alert-success">
+        <strong>Document.Admin Access Verified</strong>
+        <p class="mb-0">You have administrative access to document settings.</p>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Storage Configuration</h5>
+        </div>
+        <div class="card-body">
+            <p>Storage Type: <strong>Local Database</strong></p>
+            <p>Max File Size: <strong>10 MB</strong></p>
+            <p>Allowed Extensions: <strong>.pdf, .doc, .docx, .txt</strong></p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">Access Control</h5>
+        </div>
+        <div class="card-body">
+            <p>This page is only accessible to users with:</p>
+            <ul>
+                <li><code>Document.Admin</code> role</li>
+                <li><code>SuperAdmin</code> role</li>
+            </ul>
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Documents</a>
+</div>

@@ -1,4 +1,5 @@
-﻿@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+@using LoginSystem.Models
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,60 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <!-- Resources Dropdown -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="resourcesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Resources
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="resourcesDropdown">
+                                    @if (User.IsInRole(RoleDefinitions.Documents.Reader) || 
+                                         User.IsInRole(RoleDefinitions.Documents.Writer) || 
+                                         User.IsInRole(RoleDefinitions.Documents.Admin) ||
+                                         User.IsInRole(RoleDefinitions.Organizational.SuperAdmin))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Documents" asp-action="Index">📄 Documents</a></li>
+                                    }
+                                    @if (User.IsInRole(RoleDefinitions.Reports.Viewer) || 
+                                         User.IsInRole(RoleDefinitions.Reports.Creator) || 
+                                         User.IsInRole(RoleDefinitions.Reports.Admin) ||
+                                         User.IsInRole(RoleDefinitions.Organizational.SuperAdmin))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Reports" asp-action="Index">📊 Reports</a></li>
+                                    }
+                                    @if (User.IsInRole(RoleDefinitions.Database.Reader) || 
+                                         User.IsInRole(RoleDefinitions.Database.Writer) || 
+                                         User.IsInRole(RoleDefinitions.Database.Admin) ||
+                                         User.IsInRole(RoleDefinitions.Organizational.SuperAdmin))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Database" asp-action="Index">🗄️ Database</a></li>
+                                    }
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="JitAccess" asp-action="Index">⏱️ My JIT Access</a></li>
+                                    <li><a class="dropdown-item" asp-controller="JitAccess" asp-action="Request">➕ Request Access</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Admin Menu (only for admins) -->
+                            @if (User.IsInRole(RoleDefinitions.Organizational.SuperAdmin) || 
+                                 User.IsInRole(RoleDefinitions.Organizational.Admin))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle text-danger" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        🛡️ Admin
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Users">User Management</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="Roles">Roles</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="JitRequests">JIT Requests</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Admin" asp-action="ActiveJitAccess">Active JIT Access</a></li>
+                                    </ul>
+                                </li>
+                            }
+                        }
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
@@ -35,11 +90,22 @@
                             var displayName = currentUser != null && !string.IsNullOrEmpty(currentUser.FirstName) && !string.IsNullOrEmpty(currentUser.LastName)
                                 ? $"{currentUser.FirstName} {currentUser.LastName}"
                                 : User.Identity?.Name ?? "User";
+                            var orgRole = currentUser?.OrganizationalRole;
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle text-dark" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     @displayName
+                                    @if (!string.IsNullOrEmpty(orgRole))
+                                    {
+                                        var level = RoleDefinitions.Organizational.GetHierarchyLevel(orgRole);
+                                        var badgeClass = level >= 4 ? "bg-danger" : level >= 3 ? "bg-warning text-dark" : "bg-secondary";
+                                        <span class="badge @badgeClass ms-1">@RoleDefinitions.GetDisplayName(orgRole)</span>
+                                    }
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li><span class="dropdown-item-text text-muted">@currentUser?.Email</span></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="JitAccess" asp-action="Index">My JIT Access</a></li>
+                                    <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
                                             <button type="submit" class="dropdown-item">Logout</button>

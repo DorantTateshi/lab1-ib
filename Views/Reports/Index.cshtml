@@ -1,0 +1,87 @@
+@model List<SampleReport>
+@{
+    ViewData["Title"] = "Reports";
+    var canCreate = ViewBag.CanCreate as bool? ?? false;
+    var canAdmin = ViewBag.CanAdmin as bool? ?? false;
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-graph-up me-2" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M0 0h1v15h15v1H0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07"/>
+            </svg>
+            Reports & Analytics
+        </h1>
+        @if (canCreate)
+        {
+            <a href="@Url.Action("Create")" class="btn btn-primary">
+                + Create Report
+            </a>
+        }
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="alert alert-info">
+        <strong>Your Access:</strong>
+        <span class="badge bg-success me-1">View</span>
+        @if (canCreate)
+        {
+            <span class="badge bg-primary me-1">Create</span>
+        }
+        @if (canAdmin)
+        {
+            <span class="badge bg-danger">Admin</span>
+        }
+    </div>
+
+    <div class="row">
+        @foreach (var report in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary">@report.Type</span>
+                        <span class="badge @(report.Status == "Completed" ? "bg-success" : report.Status == "In Progress" ? "bg-warning text-dark" : "bg-secondary")">
+                            @report.Status
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">@report.Name</h5>
+                        <p class="card-text text-muted">
+                            <small>Created by @report.CreatedBy</small><br/>
+                            <small>@report.CreatedAt.ToString("MMM dd, yyyy HH:mm")</small>
+                        </p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="btn-group btn-group-sm w-100">
+                            <a href="@Url.Action("View", new { id = report.Id })" class="btn btn-outline-primary">View</a>
+                            @if (canAdmin)
+                            {
+                                <form asp-action="Delete" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@report.Id" />
+                                    <button type="submit" class="btn btn-outline-danger" 
+                                            onclick="return confirm('Delete this report?')">Delete</button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (canAdmin)
+    {
+        <div class="mt-3">
+            <a href="@Url.Action("Settings")" class="btn btn-outline-secondary">⚙️ Report Settings</a>
+        </div>
+    }
+</div>

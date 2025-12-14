@@ -1,0 +1,62 @@
+@model List<JitRoleAssignment>
+@using LoginSystem.Models
+@{
+    ViewData["Title"] = "JIT Assignments Table";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">JIT Assignments Table</h1>
+
+    <div class="alert alert-info">
+        <strong>Database.Reader Access</strong> - Viewing @Model.Count records
+    </div>
+
+    <div class="card">
+        <div class="card-body table-responsive">
+            <table class="table table-sm table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Granted</th>
+                        <th>Expires</th>
+                        <th>Active</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var jit in Model)
+                    {
+                        <tr class="@(!jit.IsActive ? "table-secondary" : jit.IsExpired ? "table-warning" : "")">
+                            <td>@jit.Id</td>
+                            <td>@jit.User?.Email</td>
+                            <td><code>@jit.RoleName</code></td>
+                            <td>@jit.GrantedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@jit.ExpiresAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                @if (jit.IsValid)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else if (jit.IsExpired)
+                                {
+                                    <span class="badge bg-warning text-dark">Expired</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Revoked</span>
+                                }
+                            </td>
+                            <td>@(jit.Reason ?? "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Database</a>
+    </div>
+</div>

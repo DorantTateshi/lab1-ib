@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Database Administration";
+}
+
+<div class="container">
+    <h1 class="mb-4">🔧 Database Administration</h1>
+
+    <div class="alert alert-danger">
+        <strong>⚠️ Database.Admin Access</strong>
+        <p class="mb-0">Administrative operations can affect the entire system. Proceed with caution.</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Maintenance Tasks</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CleanupExpired" method="post">
+                        <p>Remove expired JIT assignments from active status.</p>
+                        <button type="submit" class="btn btn-warning" onclick="return confirm('Are you sure you want to run cleanup?')">
+                            Cleanup Expired JIT
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Database Info</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Database Type:</strong> SQLite</p>
+                    <p><strong>Connection:</strong> LoginSystem.db</p>
+                    <p><strong>Entity Framework:</strong> v9.0</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Database</a>
+</div>

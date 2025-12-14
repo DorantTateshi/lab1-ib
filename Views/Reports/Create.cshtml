@@ -1,0 +1,40 @@
+@model SampleReport
+@{
+    ViewData["Title"] = "Create Report";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Create New Report</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label for="Name" class="form-label">Report Name</label>
+                            <input type="text" class="form-control" id="Name" name="Name" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="Type" class="form-label">Report Type</label>
+                            <select class="form-select" id="Type" name="Type" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="Sales">Sales</option>
+                                <option value="Analytics">Analytics</option>
+                                <option value="Security">Security</option>
+                                <option value="Performance">Performance</option>
+                                <option value="HR">HR</option>
+                                <option value="Financial">Financial</option>
+                            </select>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Create Report</button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

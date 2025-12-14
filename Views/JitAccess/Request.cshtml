@@ -1,0 +1,79 @@
+@model RequestJitAccessViewModel
+@using LoginSystem.Models.ViewModels
+@{
+    ViewData["Title"] = "Request JIT Access";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Request JIT Access</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <strong>Just-in-Time Access</strong>
+                        <p class="mb-0">Request temporary access to a resource. Your request will be reviewed by an administrator.</p>
+                    </div>
+
+                    <form asp-action="Request" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="RequestedRoleName" class="form-label">Resource Role</label>
+                            <select asp-for="RequestedRoleName" class="form-select" required>
+                                <option value="">-- Select Role --</option>
+                                @{
+                                    var groupedRoles = Model.AvailableRoles.GroupBy(r => LoginSystem.Models.RoleDefinitions.GetCategory(r));
+                                }
+                                @foreach (var group in groupedRoles)
+                                {
+                                    <optgroup label="@group.Key">
+                                        @foreach (var role in group)
+                                        {
+                                            <option value="@role">@LoginSystem.Models.RoleDefinitions.GetDisplayName(role)</option>
+                                        }
+                                    </optgroup>
+                                }
+                            </select>
+                            <span asp-validation-for="RequestedRoleName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="RequestedDurationMinutes" class="form-label">Duration</label>
+                            <select asp-for="RequestedDurationMinutes" class="form-select">
+                                <option value="15">15 minutes</option>
+                                <option value="30">30 minutes</option>
+                                <option value="60" selected>1 hour</option>
+                                <option value="120">2 hours</option>
+                                <option value="240">4 hours</option>
+                                <option value="480">8 hours (max)</option>
+                            </select>
+                            <span asp-validation-for="RequestedDurationMinutes" class="text-danger"></span>
+                            <small class="text-muted">Access will be automatically revoked after this duration.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Justification" class="form-label">Business Justification</label>
+                            <textarea asp-for="Justification" class="form-control" rows="4" 
+                                      placeholder="Explain why you need this access and what you plan to do with it..."
+                                      required></textarea>
+                            <span asp-validation-for="Justification" class="text-danger"></span>
+                            <small class="text-muted">Provide a clear business reason for your request.</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Submit Request</button>
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,4 +1,6 @@
-﻿@{
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+@using LoginSystem.Models
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -16,28 +18,146 @@
     <div class="welcome-message">
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <h1 class="display-4">🎉 Welcome!</h1>
+            var currentUser = await UserManager.GetUserAsync(User);
+            var userRoles = currentUser != null ? await UserManager.GetRolesAsync(currentUser) : new List<string>();
+            
+            <h1 class="display-4">🎉 Welcome, @currentUser?.FirstName!</h1>
             <p class="lead">You have successfully logged into the system with two-factor authentication.</p>
-            <hr />
+            
+            <!-- Role Information Card -->
+            <div class="card mx-auto mt-4" style="max-width: 600px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Your Access & Roles</h5>
+                </div>
+                <div class="card-body text-start">
+                    <div class="mb-3">
+                        <strong>Organizational Role:</strong>
+                        @if (!string.IsNullOrEmpty(currentUser?.OrganizationalRole))
+                        {
+                            var level = RoleDefinitions.Organizational.GetHierarchyLevel(currentUser.OrganizationalRole);
+                            var badgeClass = level >= 4 ? "bg-danger" : level >= 3 ? "bg-warning text-dark" : "bg-secondary";
+                            <span class="badge @badgeClass">@RoleDefinitions.GetDisplayName(currentUser.OrganizationalRole)</span>
+                            <small class="text-muted">(Level @level)</small>
+                        }
+                        else
+                        {
+                            <span class="text-muted">None assigned</span>
+                        }
+                    </div>
+                    
+                    @{
+                        var resourceRoles = userRoles.Where(r => RoleDefinitions.IsResourceRole(r)).ToList();
+                    }
+                    @if (resourceRoles.Any())
+                    {
+                        <div class="mb-3">
+                            <strong>Resource Roles:</strong>
+                            <div class="mt-1">
+                                @foreach (var role in resourceRoles)
+                                {
+                                    <span class="badge bg-info me-1 mb-1">@RoleDefinitions.GetDisplayName(role)</span>
+                                }
+                            </div>
+                        </div>
+                    }
+                    
+                    <hr />
+                    
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-controller="JitAccess" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                            ⏱️ My JIT Access
+                        </a>
+                        <a asp-controller="JitAccess" asp-action="Request" class="btn btn-outline-success btn-sm">
+                            ➕ Request Access
+                        </a>
+                        @if (User.IsInRole(RoleDefinitions.Organizational.SuperAdmin) || User.IsInRole(RoleDefinitions.Organizational.Admin))
+                        {
+                            <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-danger btn-sm">
+                                🛡️ Admin Dashboard
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Access Cards -->
+            <div class="row mt-4 mx-auto" style="max-width: 800px;">
+                @if (User.IsInRole(RoleDefinitions.Documents.Reader) || 
+                     User.IsInRole(RoleDefinitions.Documents.Writer) || 
+                     User.IsInRole(RoleDefinitions.Documents.Admin) ||
+                     User.IsInRole(RoleDefinitions.Organizational.SuperAdmin))
+                {
+                    <div class="col-md-4 mb-3">
+                        <a asp-controller="Documents" asp-action="Index" class="text-decoration-none">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body text-center">
+                                    <h1>📄</h1>
+                                    <h5 class="card-title">Documents</h5>
+                                    <p class="card-text text-muted small">Manage documents</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+                @if (User.IsInRole(RoleDefinitions.Reports.Viewer) || 
+                     User.IsInRole(RoleDefinitions.Reports.Creator) || 
+                     User.IsInRole(RoleDefinitions.Reports.Admin) ||
+                     User.IsInRole(RoleDefinitions.Organizational.SuperAdmin))
+                {
+                    <div class="col-md-4 mb-3">
+                        <a asp-controller="Reports" asp-action="Index" class="text-decoration-none">
+                            <div class="card h-100 border-info">
+                                <div class="card-body text-center">
+                                    <h1>📊</h1>
+                                    <h5 class="card-title">Reports</h5>
+                                    <p class="card-text text-muted small">View & create reports</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+                @if (User.IsInRole(RoleDefinitions.Database.Reader) || 
+                     User.IsInRole(RoleDefinitions.Database.Writer) || 
+                     User.IsInRole(RoleDefinitions.Database.Admin) ||
+                     User.IsInRole(RoleDefinitions.Organizational.SuperAdmin))
+                {
+                    <div class="col-md-4 mb-3">
+                        <a asp-controller="Database" asp-action="Index" class="text-decoration-none">
+                            <div class="card h-100 border-warning">
+                                <div class="card-body text-center">
+                                    <h1>🗄️</h1>
+                                    <h5 class="card-title">Database</h5>
+                                    <p class="card-text text-muted small">Database operations</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+            
+            <hr class="my-4" />
             <p class="text-muted">Your session is protected with HTTP-only cookies and securely managed on the server side.</p>
         }
         else
         {
             <h1 class="display-4">Welcome to LoginSystem</h1>
-            <p class="lead">Laboratory exercise for two-factor authentication</p>
+            <p class="lead">Laboratory exercise for Authorization with Role-Based Access Control</p>
+            
+            <div class="alert alert-info mx-auto mt-3" style="max-width: 600px;">
+                <h5>Lab 3: Authorization Features</h5>
+                <ul class="text-start mb-0">
+                    <li><strong>Organizational Roles</strong> - Hierarchical roles (SuperAdmin → Admin → Manager → Employee → User)</li>
+                    <li><strong>Resource-Specific Roles</strong> - Granular access to Documents, Reports, Database</li>
+                    <li><strong>Just-in-Time (JIT) Access</strong> - Temporary elevated privileges with auto-expiration</li>
+                </ul>
+            </div>
+            
             <hr />
             <div style="margin-top: 2rem;">
-                <a asp-controller="Account" asp-action="Register" class="btn-primary" style="display: inline-flex; max-width: 200px; margin: 0 auto 1rem;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-                    </svg>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-lg me-2">
                     Register
                 </a>
-                <a asp-controller="Account" asp-action="Login" class="btn-secondary" style="display: inline-flex; margin: 0 auto;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd" d="M6 3.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 0-1 0v2A1.5 1.5 0 0 0 6.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-8A1.5 1.5 0 0 0 5 3.5v2a.5.5 0 0 0 1 0z"/>
-                        <path fill-rule="evenodd" d="M11.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H1.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
-                    </svg>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">
                     Login
                 </a>
             </div>

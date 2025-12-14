@@ -345,6 +345,17 @@ public class AccountController : Controller
 
     #endregion
 
+    #region Access Denied
+
+    [AllowAnonymous]
+    public IActionResult AccessDenied(string? returnUrl = null)
+    {
+        ViewData["ReturnUrl"] = returnUrl;
+        return View();
+    }
+
+    #endregion
+
     #region Helpers
 
     private static string GenerateVerificationCode()

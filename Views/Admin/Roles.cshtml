@@ -1,0 +1,87 @@
+@model IEnumerable<RoleViewModel>
+@using LoginSystem.Models.ViewModels
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="container">
+    <h1 class="mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-key me-2" viewBox="0 0 16 16">
+            <path d="M0 8a4 4 0 0 1 7.465-2H14a.5.5 0 0 1 .354.146l1.5 1.5a.5.5 0 0 1 0 .708l-1.5 1.5a.5.5 0 0 1-.708 0L13 9.207l-.646.647a.5.5 0 0 1-.708 0L11 9.207l-.646.647a.5.5 0 0 1-.708 0L9 9.207l-.646.647A.5.5 0 0 1 8 10h-.535A4 4 0 0 1 0 8m4-3a3 3 0 1 0 2.712 4.285A.5.5 0 0 1 7.163 9h.63l.853-.854a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.793-.793-1-1h-6.63a.5.5 0 0 1-.451-.285A3 3 0 0 0 4 5"/>
+            <path d="M4 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/>
+        </svg>
+        Role Definitions
+    </h1>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <strong>Role Hierarchy:</strong> Organizational roles follow a hierarchy where higher roles inherit permissions from lower roles.
+                Resource-specific roles follow the principle of least privilege.
+            </div>
+        </div>
+    </div>
+
+    @{
+        var groupedRoles = Model.GroupBy(r => r.Category);
+    }
+
+    @foreach (var group in groupedRoles)
+    {
+        var isOrgGroup = group.Key == "Organizational";
+        <div class="card mb-4">
+            <div class="card-header @(isOrgGroup ? "bg-primary text-white" : "bg-info text-white")">
+                <h5 class="mb-0">
+                    @group.Key Roles
+                    @if (isOrgGroup)
+                    {
+                        <span class="badge bg-light text-dark ms-2">Hierarchical</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-light text-dark ms-2">Least Privilege</span>
+                    }
+                </h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Technical Name</th>
+                            <th>Type</th>
+                            <th>Users</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var role in group)
+                        {
+                            <tr>
+                                <td><strong>@role.DisplayName</strong></td>
+                                <td><code>@role.RoleName</code></td>
+                                <td>
+                                    @if (role.IsOrganizational)
+                                    {
+                                        var level = LoginSystem.Models.RoleDefinitions.Organizational.GetHierarchyLevel(role.RoleName);
+                                        <span class="badge @(level >= 4 ? "bg-danger" : level >= 3 ? "bg-warning text-dark" : "bg-secondary")">
+                                            Level @level
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info">Resource</span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-dark">@role.UserCount users</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Dashboard</a>
+</div>

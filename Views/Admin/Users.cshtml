@@ -1,0 +1,100 @@
+@model List<UserWithRolesViewModel>
+@using LoginSystem.Models.ViewModels
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="container">
+    <h1 class="mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-people me-2" viewBox="0 0 16 16">
+            <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+        </svg>
+        User Management
+    </h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Organizational Role</th>
+                        <th>Resource Roles</th>
+                        <th>Active JIT</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@item.User.FullName</strong>
+                                @if (!item.User.IsEmailVerified)
+                                {
+                                    <span class="badge bg-warning text-dark ms-1">Unverified</span>
+                                }
+                            </td>
+                            <td>@item.User.Email</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.User.OrganizationalRole))
+                                {
+                                    var level = LoginSystem.Models.RoleDefinitions.Organizational.GetHierarchyLevel(item.User.OrganizationalRole);
+                                    var badgeClass = level >= 4 ? "bg-danger" : level >= 3 ? "bg-warning text-dark" : "bg-secondary";
+                                    <span class="badge @badgeClass">@item.OrganizationalRoleDisplay</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.ResourceRoleCount > 0)
+                                {
+                                    <span class="badge bg-info">@item.ResourceRoleCount roles</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.ActiveJitRoles.Any())
+                                {
+                                    <span class="badge bg-success">@item.ActiveJitRoles.Count active</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="@Url.Action("EditUserRoles", new { id = item.User.Id })" class="btn btn-outline-primary">
+                                        Edit Roles
+                                    </a>
+                                    <a href="@Url.Action("GrantJitAccess", new { userId = item.User.Id })" class="btn btn-outline-success">
+                                        Grant JIT
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+</div>

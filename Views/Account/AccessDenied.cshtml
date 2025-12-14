@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Access Denied";
+    var returnUrl = ViewData["ReturnUrl"]?.ToString();
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="card border-danger">
+                <div class="card-body py-5">
+                    <div class="mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="text-danger" viewBox="0 0 16 16">
+                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                            <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+                        </svg>
+                    </div>
+                    
+                    <h2 class="text-danger">Access Denied</h2>
+                    <p class="lead text-muted">You don't have permission to access this resource.</p>
+                    
+                    <hr class="my-4" />
+                    
+                    <div class="alert alert-info text-start">
+                        <h6>What can you do?</h6>
+                        <ul class="mb-0">
+                            <li>Request temporary JIT access if you need it temporarily</li>
+                            <li>Contact an administrator to assign permanent roles</li>
+                            <li>Verify you're logged in with the correct account</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="@Url.Action("Request", "JitAccess")" class="btn btn-primary">
+                            Request JIT Access
+                        </a>
+                        <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">
+                            Return to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

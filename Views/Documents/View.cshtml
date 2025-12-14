@@ -1,0 +1,40 @@
+@model SampleDocument
+@{
+    ViewData["Title"] = Model.Title;
+    var canWrite = ViewBag.CanWrite as bool? ?? false;
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">@Model.Title</h4>
+                    @if (Model.IsConfidential)
+                    {
+                        <span class="badge bg-danger">🔒 Confidential</span>
+                    }
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <strong>Author:</strong> @Model.Author | 
+                            <strong>Created:</strong> @Model.CreatedAt.ToString("MMMM dd, yyyy")
+                        </small>
+                    </div>
+                    <hr />
+                    <div class="document-content">
+                        <p>@Model.Content</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">← Back to Documents</a>
+                    @if (canWrite)
+                    {
+                        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-primary">Edit</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
