@@ -15,155 +15,157 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
 build_property.RootNamespace = LoginSystem
 build_property.RootNamespace = LoginSystem
-build_property.ProjectDir = /Users/dorant.t/Projects/LoginSystem/
+build_property.ProjectDir = /Users/dorant/Projects/lab1-ib/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /Users/dorant.t/Projects/LoginSystem
+build_property.MSBuildProjectDirectory = /Users/dorant/Projects/lab1-ib
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Account/AccessDenied.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Account/AccessDenied.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9BY2Nlc3NEZW5pZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Account/Login.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9Mb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Account/Register.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9SZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Account/VerifyLogin.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Account/VerifyLogin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9WZXJpZnlMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Account/VerifyRegistration.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Account/VerifyRegistration.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9WZXJpZnlSZWdpc3RyYXRpb24uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/ActiveJitAccess.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/ActiveJitAccess.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vQWN0aXZlSml0QWNjZXNzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/EditUserRoles.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/EditUserRoles.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vRWRpdFVzZXJSb2xlcy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/GrantJitAccess.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/GrantJitAccess.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vR3JhbnRKaXRBY2Nlc3MuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/Index.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/JitRequests.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/JitRequests.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSml0UmVxdWVzdHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/Roles.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/Roles.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vUm9sZXMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Admin/Users.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Admin/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vVXNlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Database/Admin.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Database/Admin.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGF0YWJhc2UvQWRtaW4uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Database/Index.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Database/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGF0YWJhc2UvSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Database/JitAssignments.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Database/JitAssignments.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGF0YWJhc2UvSml0QXNzaWdubWVudHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Database/Query.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Database/Query.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGF0YWJhc2UvUXVlcnkuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Database/Users.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Database/Users.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRGF0YWJhc2UvVXNlcnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Documents/Create.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Documents/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdW1lbnRzL0NyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Documents/Edit.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Documents/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdW1lbnRzL0VkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Documents/Index.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Documents/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdW1lbnRzL0luZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Documents/Settings.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Documents/Settings.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdW1lbnRzL1NldHRpbmdzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Documents/View.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Documents/View.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdW1lbnRzL1ZpZXcuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Home/Index.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Home/Privacy.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/JitAccess/Index.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/JitAccess/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSml0QWNjZXNzL0luZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/JitAccess/Request.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/JitAccess/Request.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSml0QWNjZXNzL1JlcXVlc3QuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Reports/Create.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Reports/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVwb3J0cy9DcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Reports/Index.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Reports/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVwb3J0cy9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Reports/Settings.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Reports/Settings.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVwb3J0cy9TZXR0aW5ncy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Reports/View.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Reports/View.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvUmVwb3J0cy9WaWV3LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Shared/Error.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Shared/_ValidationScriptsPartial.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/_ViewImports.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/_ViewStart.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/dorant.t/Projects/LoginSystem/Views/Shared/_Layout.cshtml]
+[/Users/dorant/Projects/lab1-ib/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-j9y1iw23tt

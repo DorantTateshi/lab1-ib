@@ -1,0 +1,101 @@
+╔═══════════════════════════════════════════════════════════════╗
+║   PKI Infrastructure - Lab Exercise 4                         ║
+║   Complete File Index                                         ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📍 START HERE:
+   → START-HERE.md             Navigation guide (read first!)
+
+🔧 EXECUTABLE SCRIPTS:
+   → setup-pki.sh              Main setup (100 points) ⭐
+   → setup-pki-simple.sh       Simplified setup (50 points)
+   → configure-dotnet-https.sh Configure .NET for HTTPS
+   → verify-pki.sh             Verify all certificates
+   → test-https.sh             Test HTTPS connection
+
+📚 DOCUMENTATION (Macedonian):
+   → QUICK-START.md            Quick reference guide
+   → PKI-SETUP-README.md       Comprehensive guide
+   → VISUAL-GUIDE.md           Visual step-by-step
+   → LAB4-EXERCISE-COMPLETE.md Complete overview
+
+📚 DOCUMENTATION (English):
+   → README-PKI.md             Technical reference
+
+⚙️ CONFIGURATION FILES:
+   → pki/finki-ca/openssl.cnf  Root CA config
+   → pki/ib-ca/openssl.cnf     IB CA config
+   → pki/lab-ca/openssl.cnf    Lab CA config
+   → appsettings.json          .NET HTTPS config (after setup)
+
+🔒 SECURITY:
+   → .gitignore                Protects private keys
+
+📋 THIS FILE:
+   → INDEX.txt                 This file index
+
+╔═══════════════════════════════════════════════════════════════╗
+║   QUICK START                                                 ║
+╚═══════════════════════════════════════════════════════════════╝
+
+For 100 points:
+  $ ./setup-pki.sh
+
+For 50 points:
+  $ ./setup-pki-simple.sh
+
+Then follow the on-screen instructions!
+
+╔═══════════════════════════════════════════════════════════════╗
+║   GENERATED FILES (after running setup)                       ║
+╚═══════════════════════════════════════════════════════════════╝
+
+pki/
+├── finki-ca/certs/finki-ca.cert.pem     (Root CA certificate)
+├── ib-ca/certs/ib-ca.cert.pem           (IB CA certificate)
+├── lab-ca/certs/lab-ca.cert.pem         (Lab CA certificate)
+├── certs/server.cert.pem                (Server certificate)
+├── certs/server.pfx                     (Server PFX for .NET)
+├── certs/client-[INDEX].cert.pem        (Your client certificate)
+└── certs/client-[INDEX].p12             (For browser import)
+
+certificates/
+└── server.pfx                           (Copy for .NET)
+
+╔═══════════════════════════════════════════════════════════════╗
+║   FILE SIZES                                                  ║
+╚═══════════════════════════════════════════════════════════════╝
+
+Scripts:           ~42 KB total
+Documentation:     ~56 KB total
+Configs:           ~15 KB total
+
+Total project size (before certificate generation): ~113 KB
+Total project size (after certificate generation):  ~150 KB
+
+╔═══════════════════════════════════════════════════════════════╗
+║   READING ORDER (Recommended)                                 ║
+╚═══════════════════════════════════════════════════════════════╝
+
+1. START-HERE.md              ← Begin here
+2. QUICK-START.md             ← Fast track
+3. Run ./setup-pki.sh         ← Generate certificates
+4. VISUAL-GUIDE.md            ← If you need visual help
+5. PKI-SETUP-README.md        ← For detailed info
+
+╔═══════════════════════════════════════════════════════════════╗
+║   IMPORTANT PASSWORDS                                         ║
+╚═══════════════════════════════════════════════════════════════╝
+
+server.pfx:              password123
+client-[INDEX].p12:      your student index
+
+╔═══════════════════════════════════════════════════════════════╗
+║   VERIFICATION COMMANDS                                       ║
+╚═══════════════════════════════════════════════════════════════╝
+
+Verify PKI:      ./verify-pki.sh
+Test HTTPS:      ./test-https.sh
+View cert:       openssl x509 -in [FILE] -text -noout
+
+╔═══════════════════════════════════════════════════════════════╝

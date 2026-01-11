@@ -1,0 +1,44 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# PKI - Private keys and certificates (DO NOT COMMIT)
+pki/
+pki-simple/
+certificates/
+*.key
+*.key.pem
+*.p12
+*.pfx
+*.csr
+*.csr.pem
+
+# Keep only configuration files for reference
+!pki/*/openssl.cnf
+!pki-simple/*/openssl.cnf
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.backup
+*.bak
+
